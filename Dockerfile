@@ -5,6 +5,8 @@ WORKDIR /var/www/html
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         git \
+        nginx \
+        gettext-base \
         unzip \
         zip \
         libzip-dev \
@@ -25,9 +27,9 @@ COPY . .
 RUN composer dump-autoload --optimize \
     && chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R ug+rwx storage bootstrap/cache \
-    && chmod +x docker/php/entrypoint.sh
+    && chmod +x docker/php/entrypoint.sh docker/php/railway-start.sh
 
-EXPOSE 9000
+EXPOSE 8080
 
 ENTRYPOINT ["docker/php/entrypoint.sh"]
-CMD ["php-fpm"]
+CMD ["docker/php/railway-start.sh"]
